@@ -172,9 +172,16 @@ This section describes the basic work flow of building the kernel/ramdisk packag
 	`$ make -j16 bootimage`
 
 * Place the device in fastboot mode by following these directions: "[[How to place Jetson in fastboot mode|Build-and-Boot-Instructions-for-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]"
-* Once the device is in fastboot mode (serial console will show "Found reboot-mode = bootloader!"), you can "test" boot your custom boot.img by using "fastboot boot" to load your boot.img directly into memory and start
+* Once the device is in fastboot mode (serial console will show "Found reboot-mode = bootloader!"), you can "test" boot your custom boot.img by using "fastboot boot" to **load your boot.img directly into memory** and start:
 
 	`$ sudo fastboot boot <location of boot.img>`
+
+* Or if you prefer to flash the device with your new boot.img you can use "fastboot flash boot" to **write the boot.img to the "boot" partition**.  Follow this up with "fastboot reboot" to restart the device and use the newly flashed boot.img:
+
+	```
+	$ sudo fastboot flash boot <location of boot.img>
+	$ sudo fastboot reboot
+	```
 
 	**NOTE: If you are trying to test a newly created boot.img, it will be located in the $OUT directory. The $OUT directory is set by using the "lunch" command.  When starting a new session, $OUT will be undefined until that step is run above.  Unless changed via environment settings, the $OUT location is out/target/product/jetson relative to where your Android directory is located.**
 
