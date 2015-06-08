@@ -127,4 +127,13 @@ STEP 4: testing your custom "newboot.img"
 	    - (While booted and connected to serial console enter the following on Jetson)
 	      $ reboot bootloader
 
-	$ fastboot boot newboot.img
+    # Use the following command to load your boot.img directly into memory and start
+
+	$ sudo fastboot boot newboot.img
+
+    # OR if you prefer to flash the device with your new boot.img you can use "fastboot flash
+    # boot" to write the boot.img to the "boot" partition.  Follow this up with
+    # "fastboot reboot" to restart the device and use the newly flashed boot.img:
+
+	$ sudo fastboot flash boot <location of boot.img>
+	$ sudo fastboot reboot
