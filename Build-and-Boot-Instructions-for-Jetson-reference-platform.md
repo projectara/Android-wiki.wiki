@@ -15,7 +15,7 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 
 	`$ sudo minicom -s --device /dev/ttyUSB0 --baudrate 115200`
 
-* Confirm hardware settings: 115200 8N1
+* If queried, confirm hardware settings: 115200 8N1
 
 * Select "Exit"
 
