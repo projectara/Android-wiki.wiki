@@ -45,7 +45,7 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 Before Android development can begin on the Jetson TK1, the internal MMC needs to be re-partitioned and a new bootloader flashed. This process is accomplished by using an NVFlash package.
 
 ## **Instructions for using the NVflash package**
-* [Download Latest Ara Android NVflash package for Jetson](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-ara-android-*.tgz)
+* [Download Latest Ara Android NVflash package for Jetson](http://releases-ara-mdk.linaro.org/jetson-5.1.0-open) (filename: nvidia-jetson-ara-android-*.tgz)
 * Extract *.tar.gz files to a directory on the host
 * cd \<location of extracted files\>
 * Connect Linux host to [Micro USB (purple)](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
@@ -64,10 +64,12 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
 	`The target ardbeg has been flashed successfully`
 
-	After the reboot, the device should boot into Android OS.  **During reboot you may see warnings about "Unable to mount Ara on Jetson". These can safely be ignored.**
+	After the reboot, the device should boot into Android OS.
+
+	**During reboot you may see warnings about "Unable to mount Ara on Jetson". These can safely be ignored.**
 
 ## **Contents of the Android_for_Jetson NVflash package**
-* New u-boot bootloader based on version 2014.10. Additions include:
+* u-boot bootloader based on version 2014.10. Additions include:
 	* configure for loading an Android boot.img from either the boot or recovery partitions depending on boot mode.
 	* Android boot.img can contain a dtb binary in 3rd page aligned slot
 	* Fastboot is configured. To enter fastboot mode, use serial connection and interrupt the boot-up. Enter "fastboot" at the prompt.
@@ -77,13 +79,13 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 	* Can use openrecoveryscript commands via adb for headless devices.  More information: [http://www.teamw.in/OpenRecoveryScript](http://www.teamw.in/OpenRecoveryScript)
 	* For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
 * The kernel for this project is based on Google's kernel/tegra android-tegra-3.10 branch found here:[https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10](https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10)
-* The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
+* To enable Nvidia HW acceleration in Android please follow the instructions below for flashing the vendor partition.
 
 ## **Instructions for flashing NVIDIA vendor fastboot image [OPTIONAL]**
 
 This process enables hardware supported graphics and codecs in the Android OS.  Once the vendor image is flashed, it will stay there until the NVflash package resets it or the vendor partition is erased via another means.  (You do not need to re-flash this partition after every build.)
 
-* [Download the NVIDIA vendor fastboot image for hardware support](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-vendor-*.tgz)
+* [Download the NVIDIA vendor fastboot image for hardware support](http://releases-ara-mdk.linaro.org/jetson-5.1.0-open) (filename: nvidia-jetson-vendor-*.tgz)
 * Extract the .tgz file to a directory on the host
 * cd \<location of the extracted shell script\>
 * Run the shell script and use space to view the licensing agreement.
@@ -104,7 +106,7 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 * Start off with:
 
 	`sudo apt-get install dpkg-dev`
-* Next, initialize the Android build environment on your host machine as described [here](http://source.android.com/source/initializing.html).  Project Ara Android uses the repo branch: projectara-spiral2-5.0.0 (included in commands below).
+* Next, initialize the Android build environment on your host machine as described [here](http://source.android.com/source/initializing.html).  Project Ara Android uses the repo branch: projectara-5.1 (included in commands below).
 
 	**NOTE: You will need to perform the sections for both 12.04 AND 14.04 if you're on Ubuntu 14.04 or higher.**
 * Make sure to set your git user name and email via the following commands:   
@@ -114,7 +116,7 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 	$ git config --global user.name "Your Name"
 	$ mkdir mydroid-ara
 	$ cd mydroid-ara
-	$ repo init -u http://git-ara-mdk.linaro.org/platform/manifest.git -b projectara-spiral2-5.0.0
+	$ repo init -u http://git-ara-mdk.linaro.org/platform/manifest.git -b projectara-5.1
 	$ repo sync -j8
 	```
 
