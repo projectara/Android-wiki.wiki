@@ -4,7 +4,10 @@ Android wiki pages provide details on building and booting Android on Project Ar
 
 Important Pages 
 
-* [Build and Boot Instructions for Jetson Hardware reference platform](https://github.com/projectara/Android-wiki/wiki/Build-and-Boot-Instructions-for-Jetson-reference-platform)
-* [Kernel Only Build Instructions for Jetson Hardware reference platform](https://github.com/projectara/Android-wiki/wiki/Kernel-Only-Build-Instructions-for-Jetson-reference-platform)
+Build and Boot Instructions for:
+* [Jetson hardware reference platform](https://github.com/projectara/Android-wiki/wiki/Build-and-Boot-Instructions-for-Jetson-reference-platform)
+
+Kernel Only Build Instructions for:
+* [Jetson hardware reference platform](https://github.com/projectara/Android-wiki/wiki/Kernel-Only-Build-Instructions-for-Jetson-reference-platform)
 
 For any questions please mail to ara-module-developers at googlegroups.com
