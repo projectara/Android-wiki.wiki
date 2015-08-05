@@ -89,7 +89,7 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 * Run the shell script and use space to view the licensing agreement.
 * If you accept the agreement, enter “I ACCEPT” to complete the vendor.img extraction.
 * There should now be a vendor.img file in the same directory.
-* Follow the instructions under "[[How to place Jetson in fastboot mode|Build-and-Boot-Instructions-for-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]" to place Jetson in fastboot mode.
+* Follow the instructions under "[[How to place Jetson in fastboot mode|Getting-Started-with-the-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]" to place Jetson in fastboot mode.
 * Use fastboot host binary to flash the vendor.img to the device using the following command
 
 	`$ sudo fastboot flash vendor vendor.img`
@@ -117,7 +117,7 @@ Jetson can be placed into "Fastboot" mode in several ways.  Each method is descr
 **NOTE: Fastboot protocol will require a USB connection from your host to the micro USB port on Jetson.**
 
 * [from power off state / using serial console]:
-	* Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.
+	* Confirm serial connection by following "[[Establish Serial Communications|Getting-Started-with-the-Jetson-reference-platform#establish-serial-communications]]" instructions above.
 	* Power on the device normally
 	* Interrupt the autoboot delay during boot by pressing enter in minicom
 
@@ -132,7 +132,7 @@ Jetson can be placed into "Fastboot" mode in several ways.  Each method is descr
 		`Tegra124 (Jetson TK1) # fastboot`
 
 * [from powered on state / using serial console]:
-	* Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.
+	* Confirm serial connection by following "[[Establish Serial Communications|Getting-Started-with-the-Jetson-reference-platform#establish-serial-communications]]" instructions above.
 	* In the minicom window, press enter a few times to see the console prompt
 
 		`shell@jetson:/ $`
@@ -152,8 +152,8 @@ Jetson can be placed into "Fastboot" mode in several ways.  Each method is descr
 	**NOTE: serial console will show "Found reboot-mode = bootloader!"**
 
 # **Flashing partitions to the device using fastboot**
-* Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above
-* Enter fastboot mode by following the instructions in "[[How to place Jetson in fastboot mode|Build-and-Boot-Instructions-for-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]"
+* Confirm serial connection by following "[[Establish Serial Communications|Getting-Started-with-the-Jetson-reference-platform#establish-serial-communications]]" instructions above
+* Enter fastboot mode by following the instructions in "[[How to place Jetson in fastboot mode|Getting-Started-with-the-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]"
 * Use the fastboot host command to flash an image file to a partition on the device:
 
 	`$ sudo fastboot flash <partition name> <path to .img file>`
