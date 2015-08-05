@@ -100,6 +100,17 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 
 	**NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
+# **Entering recovery / Flashing OTA packages [OPTIONAL]**
+* Copy the otapackage .zip file to a vfat formatted SD card and insert that card into Jetson
+* Make sure you have a USB mouse connected to the [primary USB port](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
+* Power on the device normally using the [power button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png)
+* Immediately *AFTER* pressing the power button, press the [force_recovery button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png), this triggers recovery mode. **If your device seems unresponsive: you *may* have pressed force_recovery too early (this causes the device to go into download mode). Try using the "reset" button, and then press force_recovery again (in the first 1-2 second of boot).**
+* Once in recovery, use your mouse to navigate and select "Install" button
+* Find the gray area for "Storage:" and make sure it says "Micro SDcard", if not click on it and select "Micro SDcard"
+* Find the otapackage .zip file you copied to your SD card and click on it.
+* Use the mouse to drag the blue arrow across the "Swipe to Confirm Flash" area to start the update
+* Once complete, choose "Reboot"
+
 # **How to place Jetson in fastboot mode**
 Jetson can be placed into "Fastboot" mode in several ways.  Each method is described below depending on the device's power state and ability to use a serial console.
 
