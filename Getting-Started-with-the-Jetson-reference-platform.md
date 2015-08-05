@@ -99,3 +99,46 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 	`$ sudo fastboot reboot`
 
 	**NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
+
+# **How to place Jetson in fastboot mode**
+Jetson can be placed into "Fastboot" mode in several ways.  Each method is described below depending on the device's power state and ability to use a serial console.
+
+**NOTE: Fastboot protocol will require a USB connection from your host to the micro USB port on Jetson.**
+
+* [from power off state / using serial console]:
+	* Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.
+	* Power on the device normally
+	* Interrupt the autoboot delay during boot by pressing enter in minicom
+
+		`Hit any key to stop autoboot:  3`
+
+	* Once interrupted you should see a prompt
+
+		`Tegra124 (Jetson TK1) #`
+
+	* Use the "fastboot" u-boot command to place the device into fastboot mode.
+
+		`Tegra124 (Jetson TK1) # fastboot`
+
+* [from powered on state / using serial console]:
+	* Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.
+	* In the minicom window, press enter a few times to see the console prompt
+
+		`shell@jetson:/ $`
+
+	* Enter the following command on the serial console to reboot into fastboot mode
+
+		`shell@jetson:/ $ reboot bootloader`
+
+* [if device is booted into Android OS / using adb via USB connected to micro USB port on Jetson]
+	* Make sure you have a USB cable connected from your host to the micro USB port on Jetson.
+	* To reboot into fastboot mode, enter the following command on the host:
+
+		`$ sudo adb reboot bootloader`
+
+# **More Information about Jetson TK1**
+* Hardware documentation portal: [http://developer.nvidia.com/embedded-computing](http://developer.nvidia.com/embedded-computing) (not Project Ara specific)
+* Public / community portal: [http://elinux.org/Jetson_TK1](http://elinux.org/Jetson_TK1)
+
+# **Known Issues**
+* Android: None or stuttering HDMI Audio.  Use headphones for best results
