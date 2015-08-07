@@ -1,6 +1,7 @@
 ## **General Notes**
 
-This assumes user has followed the instructions to [setup Jetson for Ara](https://github.com/projectara/Android-wiki/wiki/Build-and-Boot-Instructions-for-Jetson-reference-platform)
+This assumes user has followed the instructions to setup your reference device:  
+[[Getting Started with Jetson|Getting-Started-with-the-Jetson-reference-platform]]  
 
 "~/jetson-kernel-build" is used as the main directory for this setup per the export settings. Can be whatever you prefer, but must not be a relative path.
 
@@ -36,17 +37,14 @@ STEP 3. use a prebuilt Ara Android Jetson boot.img to extract the ramdisk
 	# http://releases-ara-mdk.linaro.org/jetson-5.1.0-open/
 	# latest file is: nvidia-jetson-boot-lmy47z.img
 
-	$ wget http://releases-ara-mdk.linaro.org/jetson-5.1.0-open/nvidia-jetson-boot-lmy47z.img
+	$ wget -O boot.img http://releases-ara-mdk.linaro.org/jetson-5.1.0-open/nvidia-jetson-boot-lmy47z.img
 
 	# NOTE: Using split_bootimg.pl from step #2 extract ramdisk
-
-	$ ../bin/split_bootimg.pl nvidia-jetson-boot-lmy47z.img
-	$ mv nvidia-jetson-boot-lmy47z.img-ramdisk.gz ramdisk.gz
+	$ ../bin/split_bootimg.pl boot.img
 
 	# NOTE: Extract ramdisk for re-packing later
-
 	$ cd ramdisk
-	$ gzip -dc ../ramdisk.gz | cpio -i
+	$ gzip -dc ../boot.img-ramdisk.gz | cpio -i
 
 STEP 4. clone system/core for 1-time compile of "mkbootimg" / "mkbootfs"
 
@@ -71,13 +69,13 @@ STEP 6. clone greybus master
 	$ cd $JKB_ROOT
 	$ git clone https://github.com/projectara/greybus.git -b master
 
-STEP 7: git clone jetson kernel for Android
+STEP 7. git clone jetson kernel for Android
 
 	$ cd $JKB_ROOT
 	$ git clone https://git-ara-mdk.linaro.org/kernel/tegra.git -b projectara-5.1
 
 ## **Testing Your Custom Kernel**
-STEP 1: make zImage
+STEP 1. make zImage
 
 	# NOTE: Make sure you export the root location of your kernel build once at the beginning of your session
 	# This can be a custom location, but make sure this is not a relative path.  “cd $JKB_ROOT” should work from anywhere.
@@ -101,7 +99,7 @@ STEP 1: make zImage
 	$ make -j8 ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out zImage-dtb
 	$ mv ../kernel-out/arch/arm/boot/zImage-dtb ../boot-files/zImage
 
-STEP 2: make greybus modules
+STEP 2. make greybus modules
 
 	$ cd $JKB_ROOT/greybus
 	$ make clean
@@ -109,7 +107,7 @@ STEP 2: make greybus modules
 	$ rm $JKB_ROOT/boot-files/ramdisk/lib/modules/*
 	$ mv *.ko $JKB_ROOT/boot-files/ramdisk/lib/modules/
 
-STEP 3: recombine ramdisk and boot.img for testing
+STEP 3. recombine ramdisk and boot.img for testing
 
 	$ cd $JKB_ROOT/boot-files/ramdisk
 	$ find . | cpio -o -H newc | gzip > ../ramdisk.gz
@@ -119,28 +117,17 @@ STEP 3: recombine ramdisk and boot.img for testing
 	--pagesize 2048 --cmdline "androidboot.hardware=jetson vmalloc=384M \
 	androidboot.selinux=permissive" -o newboot.img
 
-STEP 4: testing your custom "newboot.img"
+STEP 4. testing your custom "newboot.img"
 	$ cd $JKB_ROOT/boot-files/
 
-	# Power on your Jetson
-	# Make sure you have a USB cable connected to the Micro-USB (OTG) port of the Jetson device
-	# NOTE: To place Jetson in fastboot mode do one of the following:
-		- interrupt power-on boot via serial console by using <enter> key and type: fastboot
-		(WARNING: You will not see any visual indication from serial console after entering this command)
-		or
-		- (While booted into Android and connected to micro USB enter the following on your host)
-		$ adb reboot bootloader
-		or
-		- (While booted and connected to serial console enter the following on Jetson)
-		$ reboot bootloader
+	# Follow these instructions to place your device in fastboot mode:
+	[[How to place Jetson in fastboot mode|Getting-Started-with-the-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]
 
 	# Use the following command to load your boot.img directly into memory and start
-
 	$ sudo fastboot boot newboot.img
 
 	# OR if you prefer to flash the device with your new boot.img you can use "fastboot flash
 	# boot" to write the boot.img to the "boot" partition.  Follow this up with
 	# "fastboot reboot" to restart the device and use the newly flashed boot.img:
-
 	$ sudo fastboot flash boot newboot.img
 	$ sudo fastboot reboot
