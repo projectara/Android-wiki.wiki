@@ -95,7 +95,7 @@ STEP 1. make zImage
 
 	$ mkdir -p kernel-out
 	$ cd tegra
-	$ make ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out defconfig tegra12_android_defconfig
+	$ make ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out defconfig tegra12_android_hdmi-primary_defconfig
 	$ make -j8 ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out zImage-dtb
 	$ mv ../kernel-out/arch/arm/boot/zImage-dtb ../boot-files/zImage
 
