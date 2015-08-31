@@ -93,7 +93,7 @@ STEP 1. make kernel Image
 	$ rm -rf kernel-out
 
 	$ mkdir -p kernel-out
-	$ cd tegra
+	$ cd pxa1928
 	$ make ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out defconfig
 	$ make -j8 ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out Image
 	$ make -j8 ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out pxa1928-helium.dtb
