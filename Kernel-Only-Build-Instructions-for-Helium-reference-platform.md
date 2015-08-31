@@ -94,9 +94,9 @@ STEP 1. make kernel Image
 
 	$ mkdir -p kernel-out
 	$ cd pxa1928
-	$ make ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out defconfig
-	$ make -j8 ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out Image
-	$ make -j8 ARCH=arm KCFLAGS="-fno-pic" O=../kernel-out pxa1928-helium.dtb
+	$ make ARCH=arm64 KCFLAGS="-fno-pic" O=../kernel-out defconfig
+	$ make -j8 ARCH=arm64 KCFLAGS="-fno-pic" O=../kernel-out Image
+	$ make -j8 ARCH=arm64 KCFLAGS="-fno-pic" O=../kernel-out pxa1928-helium.dtb
 	$ mv ../kernel-out/arch/arm/boot/Image ../boot-files/Image
 	$ mv ../kernel-out/arch/arm/boot/dts/pxa1928-helium.dtb ../boot-files/dtb
 
