@@ -58,10 +58,10 @@ STEP 4. clone system/core for 1-time compile of "mkbootimg" / "mkbootfs"
 	$ gcc mkbootimg.c -o mkbootimg -I../include ../libmincrypt/libmincrypt.a
 	$ mv mkbootimg ../../bin
 
-STEP 5. clone aarch64-linux-android-4.8 for arm toolchain for [lollipop-mr1-release](https://android.googlesource.com/platform/prebuilts/gcc/darwin-x86/aarch64/aarch64-linux-android-4.8/+/lollipop-mr1-release)
+STEP 5. clone aarch64-linux-android-4.8 for arm toolchain for [lollipop-mr1-release](https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.8/+log/lollipop-mr1-release)
 
 	$ cd $JKB_ROOT
-	$ git clone https://android.googlesource.com/platform/prebuilts/gcc/darwin-x86/aarch64/aarch64-linux-android-4.8 -b lollipop-mr1-release
+	$ git clone https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.8 -b lollipop-mr1-release
 
 STEP 6. clone greybus master
 
