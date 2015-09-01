@@ -109,7 +109,7 @@ STEP 2: make greybus modules
 	$ rm $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	$ mv $HKB_ROOT/boot-files/galcore.ko $HKB_ROOT/boot-files/ramdisk/lib/modules/galcore.ko
 	$ mv *.ko $HKB_ROOT/boot-files/ramdisk/lib/modules/
-	$ sudo chmod 640 $HKB_ROOT/boot-files/ramdisk/lib/modules/*
+	$ sudo chmod 644 $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	# [enter su password]
 	$ sudo chown root:root $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	# [possibly enter su password again]
