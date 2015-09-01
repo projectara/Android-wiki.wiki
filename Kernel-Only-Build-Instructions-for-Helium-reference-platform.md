@@ -104,7 +104,7 @@ STEP 2: make greybus modules
 
 	$ cd $HKB_ROOT/greybus
 	$ make clean
-	$ make ARCH=arm KERNELDIR=../kernel-out EXTRA_CFLAGS+=-fno-pic
+	$ make ARCH=arm64 KERNELDIR=../kernel-out EXTRA_CFLAGS+=-fno-pic
 	$ rm $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	$ mv *.ko $HKB_ROOT/boot-files/ramdisk/lib/modules/
 
