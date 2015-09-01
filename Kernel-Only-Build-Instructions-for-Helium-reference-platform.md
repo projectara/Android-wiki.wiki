@@ -97,8 +97,8 @@ STEP 1. make kernel Image
 	$ make ARCH=arm64 KCFLAGS="-fno-pic" O=../kernel-out defconfig
 	$ make -j8 ARCH=arm64 KCFLAGS="-fno-pic" O=../kernel-out Image
 	$ make -j8 ARCH=arm64 KCFLAGS="-fno-pic" O=../kernel-out pxa1928-helium.dtb
-	$ mv ../kernel-out/arch/arm/boot/Image ../boot-files/Image
-	$ mv ../kernel-out/arch/arm/boot/dts/pxa1928-helium.dtb ../boot-files/dtb
+	$ mv ../kernel-out/arch/arm64/boot/Image ../boot-files/Image
+	$ mv ../kernel-out/arch/arm64/boot/dts/pxa1928-helium.dtb ../boot-files/dtb
 
 STEP 2: make greybus modules
 
