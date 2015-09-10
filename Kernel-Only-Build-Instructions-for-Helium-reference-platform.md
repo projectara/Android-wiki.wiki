@@ -35,9 +35,9 @@ STEP 3. use a prebuilt Ara Android boot.img to extract the ramdisk
 
 	# NOTE: download Ara Android Helium boot.img:
 	# http://releases-ara-mdk.linaro.org/ara_pxa1928-5.1.1-open/
-	# latest file is: ara_pxa1928-boot-lvy48c.img
+	# latest file is: ara_pxa1928-boot-lmy48p.img
 
-	$ wget -O boot.img http://releases-ara-mdk.linaro.org/ara_pxa1928-5.1.1-open/ara_pxa1928-boot-lvy48c.img
+	$ wget -O boot.img http://releases-ara-mdk.linaro.org/ara_pxa1928-5.1.1-open/ara_pxa1928-boot-lmy48p.img
 
 	# NOTE: Using split_bootimg.pl from step #2 extract ramdisk
 	$ ../bin/split_bootimg.pl boot.img
