@@ -122,7 +122,8 @@ STEP 3: recombine ramdisk and boot.img for testing
 	$ cd ..
 	$ ../bin/mkbootimg --kernel Image --ramdisk ramdisk.gz --base 0x01200000 \
 	--kernel_offset 0x00080000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 \
-	--pagesize 2048 --cmdline "androidboot.selinux=permissive usbcore.autosuspend=-1" -o newboot.img
+	--cmdline "androidboot.selinux=permissive usbcore.autosuspend=-1 firmware_class.path=/data/firmware" \
+	--pagesize 2048 -o newboot.img
 
 STEP 4: testing your custom "newboot.img" and dtb
 	$ cd $HKB_ROOT/boot-files/
