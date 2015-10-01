@@ -71,7 +71,10 @@ STEP 6. clone greybus master
 STEP 7. git clone pxa1928 kernel for Android
 
 	$ cd $HKB_ROOT
+	# To use the public kernel repo use the following command (for module developers, etc)
 	$ git clone https://git-ara-mdk.linaro.org/kernel/pxa1928.git -b projectara-5.1
+	# If you are an internal developer, use the next command instead
+	$ git clone ssh://git@projectara-git.linaro.org/marvell/vendor/marvell/ose/mrvl-3.10.git -b projectara-5.1 pxa1928
 
 ## **Testing Your Custom Kernel**
 STEP 1. make kernel Image
