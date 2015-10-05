@@ -119,8 +119,8 @@ STEP 3. recombine ramdisk and boot.img for testing
 	androidboot.selinux=permissive" -o newboot.img
 
 STEP 4. testing your custom "newboot.img"
-	$ cd $JKB_ROOT/boot-files/
 
+	$ cd $JKB_ROOT/boot-files/
 	# Follow these instructions to place your device in fastboot mode:
 	[[How to place Jetson in fastboot mode|Getting-Started-with-the-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]
 
