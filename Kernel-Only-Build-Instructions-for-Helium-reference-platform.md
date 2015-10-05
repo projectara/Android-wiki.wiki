@@ -130,8 +130,8 @@ STEP 3: recombine ramdisk and boot.img for testing
 	--pagesize 2048 -o newboot.img
 
 STEP 4: testing your custom "newboot.img" and dtb
-	$ cd $HKB_ROOT/boot-files/
 
+	$ cd $HKB_ROOT/boot-files/
 	# Follow these instructions to place your device in fastboot mode:
 	[[How to place Helium in fastboot mode|Getting-Started-with-the-Helium-reference-platform#how-to-place-helium-in-fastboot-mode]]
 
