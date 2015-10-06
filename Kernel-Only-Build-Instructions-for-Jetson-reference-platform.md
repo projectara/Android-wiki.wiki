@@ -75,22 +75,23 @@ STEP 7. git clone jetson kernel for Android
 	$ git clone https://git-ara-mdk.linaro.org/kernel/tegra.git -b projectara-5.1
 
 ## **Testing Your Custom Kernel**
-STEP 1. make zImage
+PREPARE YOUR CURRENT SESSION
 
-	# NOTE: Make sure you export the root location of your kernel build once at the beginning of your session
-	# This can be a custom location, but make sure this is not a relative path.  “cd $JKB_ROOT” should work from anywhere.
+	# You need to set the following export variables only once per window session:
+
+	# Make sure you export the root location of your kernel build.
+	# This can be a custom location, but make sure this is not a relative path.
+	# “cd $JKB_ROOT” should work from anywhere.
 	$ export JKB_ROOT=~/jetson-kernel-build
-
-	$ cd $JKB_ROOT
-
-	# NOTE: You need to set the following export variables only once per window session:
 
 	$ export PATH=$JKB_ROOT/arm-eabi-4.8/bin:$PATH
 	$ export CROSS_COMPILE=$JKB_ROOT/arm-eabi-4.8/bin/arm-eabi-
 	$ export KERNEL_DIR=$JKB_ROOT/tegra
 
-	# NOTE: [OPTIONAL] you can erase the kernel-out directory for a clean start (if it exists)
+STEP 1. make zImage
 
+	$ cd $JKB_ROOT
+	# NOTE: [OPTIONAL] you can erase the kernel-out directory for a clean start (if it exists)
 	$ rm -rf kernel-out
 
 	$ mkdir -p kernel-out
