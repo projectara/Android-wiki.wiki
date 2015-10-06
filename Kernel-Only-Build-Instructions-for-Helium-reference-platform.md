@@ -77,22 +77,23 @@ STEP 7. git clone pxa1928 kernel for Android
 	$ git clone ssh://git@projectara-git.linaro.org/marvell/vendor/marvell/ose/mrvl-3.10.git -b projectara-5.1 pxa1928
 
 ## **Testing Your Custom Kernel**
-STEP 1. make kernel Image
+PREPARE YOUR CURRENT SESSION
 
-	# NOTE: Make sure you export the root location of your kernel build once at the beginning of your session
-	# This can be a custom location, but make sure this is not a relative path.  “cd $HKB_ROOT” should work from anywhere.
+	# You need to set the following export variables only once per window session:
+
+	# Make sure you export the root location of your kernel build.
+	# This can be a custom location, but make sure this is not a relative path.
+	# “cd $HKB_ROOT” should work from anywhere.
 	$ export HKB_ROOT=~/helium-kernel-build
-
-	$ cd $HKB_ROOT
-
-	# NOTE: You need to set the following export variables only once per window session:
 
 	$ export PATH=$HKB_ROOT/aarch64-linux-android-4.8/bin:$PATH
 	$ export CROSS_COMPILE=$HKB_ROOT/aarch64-linux-android-4.8/bin/aarch64-linux-android-
 	$ export KERNEL_DIR=$HKB_ROOT/pxa1928
 
-	# NOTE: [OPTIONAL] you can erase the kernel-out directory for a clean start (if it exists)
+STEP 1. make kernel Image
 
+	$ cd $HKB_ROOT
+	# NOTE: [OPTIONAL] you can erase the kernel-out directory for a clean start (if it exists)
 	$ rm -rf kernel-out
 
 	$ mkdir -p kernel-out
