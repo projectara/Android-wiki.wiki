@@ -108,7 +108,7 @@ STEP 2: make greybus modules
 	$ cd $HKB_ROOT/greybus
 	$ make clean
 	$ make ARCH=arm64 KERNELDIR=../kernel-out EXTRA_CFLAGS+=-fno-pic
-	$ $CROSS_COMPILEstrip --strip-unneeded *.ko
+	$ ${CROSS_COMPILE}strip --strip-unneeded *.ko
 	$ mv $HKB_ROOT/boot-files/ramdisk/lib/modules/galcore.ko $HKB_ROOT/boot-files/galcore.ko
 	$ sudo rm $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	# [if necessary enter su password]
