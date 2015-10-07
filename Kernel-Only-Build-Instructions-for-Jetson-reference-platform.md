@@ -105,9 +105,9 @@ STEP 2. make greybus modules
 	$ cd $JKB_ROOT/greybus
 	$ make clean
 	$ make ARCH=arm KERNELDIR=../kernel-out EXTRA_CFLAGS+=-fno-pic
-	$ ${CROSS_COMPILE}strip --strip-unneeded *.ko
 	$ rm $JKB_ROOT/boot-files/ramdisk/lib/modules/*
 	$ mv *.ko $JKB_ROOT/boot-files/ramdisk/lib/modules/
+	$ ${CROSS_COMPILE}strip --strip-unneeded $JKB_ROOT/boot-files/ramdisk/lib/modules/*
 
 STEP 3. recombine ramdisk and boot.img for testing
 
