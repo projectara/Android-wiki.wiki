@@ -1,4 +1,4 @@
-# **Helium Board**
+# **About the Helium Board**
 
 The 96Boards Helium platform is based on the 64-bit ARMADA® Mobile PXA1928 SoC by Marvell.  On board is 2GB RAM, 8GB internal eMMC, a TI WLAN/BT connectivity chip, 1x OTG and 2x host USB ports and other standard 96Boards features such has high and low speed expansion headers for UART, DSI and HSIC. An external power supply will be provided along with the Helium boards.
 
@@ -133,8 +133,8 @@ Add the following to the file:
 
 The Helium board can be placed into "fastboot" mode in several ways. 
 
-1. [[connect J15 pin 5-6|#fastboot-entry-method-1-connect-j15-pin-5-6]]
-2. [[via serial console during boot|#fastboot-entry-method-2-via-serial-console-during-boot]]
+1. [connect J15 pin 5-6](#fastboot-entry-method-1-connect-j15-pin-5-6)
+2. [via serial console during boot](#fastboot-entry-method-2-via-serial-console-during-boot)
 3. via serial console after boot (Android OS)
 4. via Android Debug Bridge (adb) after boot (Android OS)
 
