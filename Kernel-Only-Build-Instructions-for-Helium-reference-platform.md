@@ -109,7 +109,6 @@ STEP 2: make greybus modules
 	$ cd $HKB_ROOT/greybus
 	$ make clean
 	$ make ARCH=arm64 KERNELDIR=../kernel-out EXTRA_CFLAGS+=-fno-pic
-	$ ${CROSS_COMPILE}strip --strip-unneeded *.ko
 	$ mv $HKB_ROOT/boot-files/ramdisk/lib/modules/galcore.ko $HKB_ROOT/boot-files/galcore.ko
 	$ sudo rm $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	# [if necessary enter su password]
@@ -118,6 +117,7 @@ STEP 2: make greybus modules
 	$ sudo chmod 644 $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	# [if necessary enter su password]
 	$ sudo chown root:root $HKB_ROOT/boot-files/ramdisk/lib/modules/*
+	$ sudo ${CROSS_COMPILE}strip --strip-unneeded $HKB_ROOT/boot-files/ramdisk/lib/modules/*
 	# [if necessary enter su password]
 
 STEP 3: recombine ramdisk and boot.img for testing
