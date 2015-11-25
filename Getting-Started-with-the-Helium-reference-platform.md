@@ -92,6 +92,8 @@ If you are using a Linaro “Sonic Screwdriver” debug board please make sure i
 
 **You can cause damage to your device OR the debug board by installing backwards!**
 
+![](http://releases-ara-mdk.linaro.org/static/wiki-images/Helium-DebugBoard-Small.jpg)
+
 
 ## Example Console Output
 	U-Boot 2015.07-gaa0691b (Aug 28 2015 - 11:19:22 -0700)
